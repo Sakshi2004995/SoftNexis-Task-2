@@ -1,0 +1,15 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df=pd.read_csv('titanic_sample.csv')
+print(df.head())
+print(df.describe(include='all'))
+df['Age']=df['Age'].fillna(df['Age'].median())
+plt.hist(df['Age'])
+plt.title('Age Distribution')
+plt.savefig('age_histogram.png')
+plt.close()
+plt.bar(df['Sex'].value_counts().index,df['Sex'].value_counts().values)
+plt.title('Gender Count')
+plt.savefig('gender_count.png')
+plt.close()
+print(df[['Age','Fare','Survived']].corr())
